@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>HostHold — Como o sistema vai funcionar</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 18mm 18mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2933;
+    font-size: 12pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  h1, h2, h3 { color: #0f766e; line-height: 1.25; }
+
+  h1 { font-size: 24pt; margin: 0 0 4px; }
+  h2 {
+    font-size: 15pt;
+    margin: 26px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #d7e6e3;
+  }
+  h3 { font-size: 12.5pt; margin: 16px 0 6px; color: #0b5c56; }
+
+  p { margin: 8px 0; }
+
+  .capa {
+    text-align: center;
+    padding: 40px 20px 30px;
+    border: 1px solid #d7e6e3;
+    border-radius: 12px;
+    background: #f2f9f8;
+    margin-bottom: 8px;
+  }
+  .capa .logo {
+    width: 60px; height: 60px;
+    background: #0f766e; color: #fff;
+    border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 30px; margin-bottom: 12px;
+  }
+  .capa p { color: #52606d; font-size: 12pt; margin: 4px 0; }
+  .capa .sub { font-size: 13pt; color: #334e68; font-weight: 600; }
+
+  .intro {
+    background: #fffaf0;
+    border: 1px solid #f0e3c4;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 11.5pt;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px;
+    font-size: 11pt;
+  }
+  th, td {
+    border: 1px solid #d9dfe4;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #eef5f4; color: #0b5c56; }
+  tr:nth-child(even) td { background: #fafbfc; }
+
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  .destaque {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 20px;
+    font-size: 10.5pt;
+    font-weight: 600;
+  }
+  .verde { background: #e9f6ee; color: #15803d; }
+  .amarelo { background: #fdf3e3; color: #b45309; }
+  .vermelho { background: #fdeee7; color: #c2410c; }
+
+  .passo {
+    background: #f2f9f8;
+    border-left: 4px solid #0f766e;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 8px 0;
+  }
+  .passo b { color: #0b5c56; }
+
+  .nota-rodape {
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #d9dfe4;
+    color: #7b8794;
+    font-size: 10pt;
+  }
+
+  .quebra { page-break-before: always; }
+  h2, h3 { page-break-after: avoid; }
+  table, .passo, .intro { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+  <div class="capa">
+    <div class="logo">&#9678;</div>
+    <h1>HostHold</h1>
+    <p class="sub">Controle de itens das casas de aluguel por temporada</p>
+    <p>Documento de apresentação do projeto</p>
+    <p>Versão 1.0</p>
+  </div>
+
+  <div class="intro">
+    Este documento explica, em linguagem simples, o que o sistema vai fazer, quem vai usar
+    e quais são as regras principais. Não é preciso entender de tecnologia para acompanhar.
+  </div>
+
+  <h2>1. Qual problema estamos resolvendo</h2>
+  <p>
+    Quem aluga casas por temporada (tipo Airbnb) sempre corre o risco de perder coisas entre
+    uma hospedagem e outra: um item some, quebra ou é trocado de lugar — e muitas vezes ninguém percebe na hora.
+  </p>
+  <p>
+    Conferir tudo na mão, item por item, é demorado e falho. Nosso sistema organiza esse controle
+    e mostra rapidamente o que está faltando ou danificado depois que o hóspede vai embora.
+  </p>
+
+  <h3>Como funciona, em resumo</h3>
+  <p>
+    Cada objeto importante da casa recebe uma <b>etiqueta inteligente</b> (chamada de "tag RFID").
+    É como uma etiqueta de preço que pode ser "lida" por um aparelho, sem precisar digitar nada.
+    Quando o hóspede sai, a pessoa responsável passa o leitor pela casa e o sistema compara
+    o que <b>deveria estar lá</b> com o que <b>realmente foi encontrado</b>.
+  </p>
+
+  <h2>2. Palavras que aparecem neste documento</h2>
+  <table>
+    <tr><th>Palavra</th><th>O que significa</th></tr>
+    <tr><td>Casa</td><td>Um imóvel alugado, com sua própria lista de itens</td></tr>
+    <tr><td>Item</td><td>Qualquer objeto da casa: TV, sofá, jogo de cama, etc.</td></tr>
+    <tr><td>Etiqueta (tag RFID)</td><td>A etiqueta inteligente colada no objeto, que o leitor identifica</td></tr>
+    <tr><td>Vistoria</td><td>A conferência feita quando o hóspede vai embora</td></tr>
+    <tr><td>Divergência</td><td>Uma diferença encontrada: faltou, sobrou ou está danificado</td></tr>
+    <tr><td>Dono</td><td>Quem é responsável pela casa e acompanha os relatórios</td></tr>
+    <tr><td>Vistoriador</td><td>Quem vai até a casa fazer a conferência</td></tr>
+  </table>
+
+  <h2>3. Quem vai usar o sistema</h2>
+
+  <h3>O Dono (ou gestor)</h3>
+  <ul>
+    <li>Cadastra as casas e a lista de itens de cada uma.</li>
+    <li>Acompanha relatórios: quanto vale o patrimônio e o que está faltando.</li>
+    <li>Decide o que fazer quando algo some ou quebra (repor, dar baixa, etc.).</li>
+    <li>Usa mais o <b>computador</b>.</li>
+  </ul>
+
+  <h3>O Vistoriador</h3>
+  <ul>
+    <li>É quem mais usa o sistema no dia a dia.</li>
+    <li>Vai até a casa depois do check-out e faz a conferência.</li>
+    <li>Vê na hora o resultado: está tudo certo ou falta alguma coisa.</li>
+    <li>Usa mais o <b>celular</b>.</li>
+  </ul>
+
+  <h3>O que cada um pode fazer</h3>
+  <table>
+    <tr><th>Ação</th><th>Dono</th><th>Vistoriador</th></tr>
+    <tr><td>Ver o resumo geral (painel)</td><td>Sim</td><td>Não</td></tr>
+    <tr><td>Cadastrar casas e itens</td><td>Sim</td><td>Não</td></tr>
+    <tr><td>Ver a lista de itens da casa</td><td>Sim</td><td>Sim (só consulta)</td></tr>
+    <tr><td>Fazer a conferência (vistoria)</td><td>Sim</td><td>Sim</td></tr>
+    <tr><td>Resolver o que faltou ou quebrou</td><td>Sim</td><td>Não</td></tr>
+  </table>
+  <p style="font-size:11pt;color:#52606d">
+    Cada cliente tem sua própria conta, totalmente separada. As informações de um dono
+    nunca aparecem para outro.
+  </p>
+
+  <h2 class="quebra">4. As regras principais</h2>
+
+  <h3>Sobre as casas</h3>
+  <ul>
+    <li>Cada casa tem sua própria lista de itens.</li>
+    <li>Uma casa pode ficar "ativa" ou "inativa" (por exemplo, quando não está sendo alugada).</li>
+    <li>Se a casa for apagada, os itens dela também saem (com confirmação antes).</li>
+  </ul>
+
+  <h3>Sobre os itens</h3>
+  <ul>
+    <li>Todo item pertence a uma casa.</li>
+    <li>Cada item tem um estado: <span class="destaque verde">Novo</span>
+      <span class="destaque verde">Bom</span>
+      <span class="destaque amarelo">Regular</span>
+      <span class="destaque vermelho">Danificado</span>
+      <span class="destaque vermelho">Faltando</span>.
+    </li>
+    <li>É possível registrar o valor de cada item para calcular quanto vale o patrimônio da casa.</li>
+  </ul>
+
+  <h3>Sobre a etiqueta inteligente (RFID)</h3>
+  <ul>
+    <li>Colocar a etiqueta é opcional, mas é ela que permite a conferência automática.</li>
+    <li>Não podem existir duas etiquetas iguais dentro da mesma conta.</li>
+    <li>Item sem etiqueta continua na lista e no valor total, mas não entra na conferência automática.</li>
+  </ul>
+
+  <h3>Sobre a conferência (vistoria de saída)</h3>
+  <p>Acontece <b>depois que o hóspede vai embora</b>. Ao final, o sistema mostra:</p>
+  <table>
+    <tr><th>Situação</th><th>Resultado</th></tr>
+    <tr><td>O item estava previsto e foi encontrado</td><td><span class="destaque verde">Tudo certo</span></td></tr>
+    <tr><td>O item estava previsto e não foi encontrado</td><td><span class="destaque vermelho">Faltando</span></td></tr>
+    <tr><td>Apareceu um item que não era daquela casa</td><td><span class="destaque amarelo">Extra</span></td></tr>
+    <tr><td>O item foi marcado como quebrado</td><td><span class="destaque vermelho">Danificado</span></td></tr>
+  </table>
+  <p>
+    Se não faltar nada, a vistoria fecha como <b>concluída</b>.
+    Se faltar algo ou aparecer item estranho, fecha como <b>com pendências</b>,
+    e o dono é avisado para resolver.
+  </p>
+
+  <h3>Quando algo falta ou quebra</h3>
+  <p>O dono decide o que fazer:</p>
+  <table>
+    <tr><th>Decisão do dono</th><th>O que acontece</th></tr>
+    <tr><td>Foi encontrado depois</td><td>O item volta ao normal</td></tr>
+    <tr><td>Dar baixa</td><td>O item sai da lista</td></tr>
+    <tr><td>Repor</td><td>Cadastra um item novo no lugar</td></tr>
+    <tr><td>Ignorar o item extra</td><td>Apenas registra e não muda nada</td></tr>
+  </table>
+
+  <h2>5. Como fica o dia a dia</h2>
+  <div class="passo"><b>Passo 1.</b> O dono cria a conta e cadastra as casas e seus itens.</div>
+  <div class="passo"><b>Passo 2.</b> O hóspede faz o check-out (vai embora).</div>
+  <div class="passo"><b>Passo 3.</b> O vistoriador abre a casa no celular e passa o leitor pelos itens.</div>
+  <div class="passo"><b>Passo 4.</b> O sistema mostra na hora o que está certo e o que falta.</div>
+  <div class="passo"><b>Passo 5.</b> O dono vê o relatório e decide o que fazer com as pendências.</div>
+
+  <h2>6. O que entra agora (primeira versão)</h2>
+  <ul>
+    <li>Contas separadas para cada dono.</li>
+    <li>Cadastro de casas e itens, com etiqueta.</li>
+    <li>Conferência de saída com relatório do que faltou ou quebrou.</li>
+    <li>Painel com o valor do patrimônio e os itens que precisam de atenção.</li>
+    <li>Uso pelo celular (pelo navegador) e pelo computador.</li>
+  </ul>
+
+  <h2>7. O que fica para depois</h2>
+  <ul>
+    <li>Aplicativo próprio para celular (além do navegador).</li>
+    <li>Ligação direta com o aparelho leitor de etiquetas.</li>
+    <li>Conferência também na chegada do hóspede.</li>
+    <li>Conexão com o calendário de reservas do Airbnb.</li>
+    <li>Anexar fotos das divergências.</li>
+    <li>Planos de cobrança do serviço.</li>
+  </ul>
+
+  <h2>8. Etapas do projeto</h2>
+  <table>
+    <tr><th>Etapa</th><th>Foco</th></tr>
+    <tr><td>Já feito</td><td>Primeira tela de teste para cadastrar casas e itens</td></tr>
+    <tr><td>Agora</td><td>Contas, login, conferência de saída e relatórios</td></tr>
+    <tr><td>Em seguida</td><td>Ligação com o leitor de etiquetas</td></tr>
+    <tr><td>Depois</td><td>Aplicativo próprio de celular</td></tr>
+    <tr><td>Mais adiante</td><td>Conferência na chegada e conexão com reservas</td></tr>
+  </table>
+
+  <h2>9. Decisões que já tomamos</h2>
+  <table>
+    <tr><th>Assunto</th><th>Decisão</th></tr>
+    <tr><td>Público</td><td>Vários donos, cada um com suas casas</td></tr>
+    <tr><td>Quem mais usa</td><td>O vistoriador, pelo celular</td></tr>
+    <tr><td>Momento da conferência</td><td>Depois que o hóspede sai (check-out)</td></tr>
+    <tr><td>Identificação dos itens</td><td>Etiqueta inteligente, única por conta</td></tr>
+  </table>
+
+  <div class="nota-rodape">
+    HostHold — documento de apresentação do projeto. Preparado para alinhamento entre sócios.
+  </div>
+
+</body>
+</html>

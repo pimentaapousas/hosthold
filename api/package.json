@@ -1,0 +1,15 @@
+{
+  "name": "hosthold-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "API Node + Mongo do HostHold (Fase 1)",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "echo \"Testes serão configurados na implementação da API\" && exit 0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
