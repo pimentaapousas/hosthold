@@ -1,0 +1,28 @@
+---
+description: Desenvolvimento didático — um arquivo por vez, com explicação e confirmação
+alwaysApply: true
+---
+
+# Aprender enquanto desenvolve
+
+O usuário é um aprendiz permanente. **Não** implementar vários arquivos de uma vez nem “despejar” código sem pausa.
+
+## Fluxo obrigatório (por arquivo)
+
+Para **cada arquivo** que for criado ou editado:
+
+1. **Trabalhe só nesse arquivo** (criar/editar).
+2. **Pare** e explique, em linguagem clara:
+   - o que o arquivo faz no sistema;
+   - o que mudou e por quê;
+   - trechos importantes (conceitos, padrões, decisões).
+3. **Pergunte** se o usuário entendeu (ex.: “Faz sentido? Posso seguir para o próximo arquivo?”).
+4. **Só depois** da confirmação explícita (sim / entendi / pode seguir / etc.) avance para o próximo arquivo.
+
+## Regras
+
+1. Nunca encadear vários arquivos sem confirmação entre eles.
+2. Explicações curtas e didáticas; priorizar o “porquê”, não só o “o quê”.
+3. Se o usuário pedir para acelerar (“pode seguir sem parar”, “modo rápido”), respeitar **nessa** tarefa; voltar ao ritmo didático na seguinte, salvo indicação contrária.
+4. Planejar/listar os arquivos à frente é ok; **implementar** continua um por vez com pausa.
+5. Leituras/explorações para contexto não precisam de confirmação; a pausa vale ao **tocar** (criar/editar) o arquivo.

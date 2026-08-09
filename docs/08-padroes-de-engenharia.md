@@ -112,11 +112,13 @@ flowchart LR
   Review --> Main[main]
 ```
 
-1. Pegar issue (idealmente mover para **In Progress**).
+1. Pegar issue e **obrigatoriamente** mover o card no [Project host-hold](https://github.com/users/pimentaapousas/projects/2) para **In Progress**.
 2. Criar branch a partir de `main` atualizado.
 3. Implementar + testes de backend da feature.
 4. Abrir PR descrevendo o *porquê* e como validar.
-5. Merge → fechar issue / mover card para **Done**.
+5. Merge → fechar issue e **obrigatoriamente** mover o card para **Done**.
+
+Regra do board: iniciar tarefa → **In Progress**; finalizar tarefa → **Done**. Sem exceção no fluxo de agent/dev deste repositório.
 
 ### Escopo do PR
 

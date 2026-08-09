@@ -1,0 +1,28 @@
+---
+description: Sempre atualizar Status no GitHub Project ao iniciar e finalizar tarefas
+alwaysApply: true
+---
+
+# GitHub Project — Status obrigatório
+
+Board: [Project host-hold](https://github.com/users/pimentaapousas/projects/2) (`pimentaapousas/projects/2`).
+
+Toda demanda ligada a uma issue do Project **deve** ter o campo **Status** atualizado:
+
+| Momento | Status |
+| --- | --- |
+| Ao **iniciar** a tarefa (antes de branch/código) | **In Progress** |
+| Ao **finalizar** a tarefa (DoD cumprido; tipicamente após merge / issue fechada) | **Done** |
+
+## Regras
+
+1. Se o usuário citar uma issue (`#N`) ou pedir para trabalhar nela: **primeiro** mover o card para **In Progress**, depois implementar.
+2. Ao concluir (código pronto + DoD): mover para **Done** e fechar a issue se ainda estiver aberta.
+3. Não deixar card em Todo/Backlog enquanto o agente estiver executando aquela issue.
+4. Se não for possível atualizar o Project (token sem `read:project` / `project`, MCP sem tool, etc.): avisar o usuário de imediato e pedir a mudança manual — **não** seguir em silêncio.
+
+## Como atualizar
+
+Preferir `gh` / GraphQL Projects V2 no projeto do usuário `pimentaapousas`, number `2`. Identificar o item da issue, o field **Status** e as opções **In Progress** / **Done**, então setar o single-select.
+
+Não inventar colunas: usar exatamente os nomes do board (**In Progress**, **Done**).

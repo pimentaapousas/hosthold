@@ -1,0 +1,18 @@
+---
+description: Ao finalizar issue, perguntar antes de rodar Bugbot review
+alwaysApply: true
+---
+
+# Finalizar issue — review com confirmação
+
+Quando o trabalho de uma issue estiver **pronto para fechar** (DoD cumprido: código ok, testes/checks relevantes ok, pronto para Done / fechar issue):
+
+1. **Pare e pergunte** ao usuário, de forma explícita, se deve rodar o review Bugbot agora.
+   - Exemplo: “Issue pronta. Quer que eu rode o Bugbot review antes de marcar como Done?”
+2. **Só rode** o review se o usuário confirmar (sim / pode / rode / etc.).
+3. Se confirmar: siga o skill `review-bugbot` (`Diff: branch changes`, a menos que peçam outro escopo).
+4. **Não** lance Bugbot (nem Security Review) automaticamente só porque a issue acabou.
+5. Se o usuário recusar ou adiar: siga o fluxo normal de conclusão (Status **Done**, fechar issue se aplicável) sem review.
+6. Se pedirem Security Review em vez de (ou além de) Bugbot: confirme e use o skill correspondente.
+
+Ordem tipica ao concluir: código pronto → **perguntar review** → (opcional) review → Status **Done** / fechar issue.
