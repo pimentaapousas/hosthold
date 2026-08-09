@@ -145,7 +145,7 @@ flowchart LR
 | `chore` | Build, CI, deps, configs |
 | `perf` | Performance |
 
-**Escopos úteis:** `auth`, `houses`, `items`, `inspections`, `reports`, `front`, `api`, `tenant`.
+**Escopos úteis:** `auth`, `houses`, `items`, `inspections`, `reports`, `front`, `api`, `tenant`, `i18n`, `theme`.
 
 **Exemplos**
 

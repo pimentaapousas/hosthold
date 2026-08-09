@@ -44,6 +44,8 @@ Leituras (`readings`) e divergências (`findings`) ficam **embutidas** em `inspe
   passwordHash: String,
   role: "owner" | "inspector",
   phone: String,
+  locale: "pt-BR" | "en" | "es", // preferência de idioma da UI; default "pt-BR"
+  theme: "light" | "dark" | "system", // preferência de tema da UI; default "system"
   active: Boolean,
   createdAt: Date,
   updatedAt: Date

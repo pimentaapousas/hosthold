@@ -48,6 +48,8 @@ O equipamento RFID permite ler rapidamente o que está na casa no momento do che
 - Vistoria de **check-out**: iniciar, registrar leituras, fechar, gerar divergências.
 - Painel do dono com patrimônio, cobertura RFID e itens em atenção.
 - API + MongoDB como fonte da verdade (substituir `localStorage` do protótipo Vue).
+- **Multi-idioma na UI** (`pt-BR`, `en`, `es`) com troca pelo usuário — negócio internacional.
+- **Tema claro/escuro** (`light` / `dark`, com opção de seguir o sistema) com troca pelo usuário.
 
 **Não inclui no MVP:**
 
@@ -57,6 +59,7 @@ O equipamento RFID permite ler rapidamente o que está na casa no momento do che
 - Fotos anexadas à divergência.
 - Usuário em múltiplas organizações.
 - Faturamento / planos comerciais automatizados.
+- Tradução automática do conteúdo cadastrado (nomes de itens/casas) nem multi-moeda.
 
 ## Estado atual do código
 

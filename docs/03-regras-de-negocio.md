@@ -111,9 +111,35 @@ Pendências ficam visíveis até o owner resolver:
 1. Vistoria guarda `inspectorId`, `startedAt`, `finishedAt`.
 2. Findings guardam snapshot do nome do item / tag no momento do fechamento (evita perder histórico se o item for apagado depois).
 
-## 8. O que não é regra neste MVP
+## 8. Idioma e internacionalização (i18n)
+
+O produto é **internacional**: a interface deve permitir troca de idioma.
+
+1. Idiomas suportados no MVP: **`pt-BR`** (padrão), **`en`**, **`es`**.
+2. A preferência é **por usuário** (`users.locale`), não por organização — dono e vistoriador podem usar idiomas diferentes na mesma conta.
+3. Antes do login (ou sem preferência salva): usar último idioma escolhido no dispositivo; se não houver, idioma do navegador se estiver em `pt-BR` | `en` | `es`; senão `pt-BR`.
+4. Qualquer usuário autenticado pode alterar o próprio idioma (seletor acessível na UI — login e área logada).
+5. Traduz-se a **interface** (menus, botões, labels de status, mensagens de erro mapeadas por código). **Não** se traduz automaticamente conteúdo digitado pelo usuário (nome de casa, item, notas).
+6. Datas e números na UI seguem o locale escolhido. Moeda do patrimônio no MVP permanece **BRL** (internacionalização de moeda fica fora deste escopo).
+7. Códigos estáveis da API (`TAG_DUPLICATE`, status internos, etc.) **não** mudam por idioma; a mensagem exibida ao usuário é traduzida no cliente.
+
+## 9. Tema da interface (claro / escuro)
+
+A interface deve permitir troca entre tema claro e escuro.
+
+1. Temas suportados no MVP: **`light`**, **`dark`** e **`system`** (segue a preferência do SO/navegador). Padrão: **`system`**.
+2. A preferência é **por usuário** (`users.theme`), não por organização — dono e vistoriador podem usar temas diferentes na mesma conta.
+3. Antes do login (ou sem preferência salva): usar último tema escolhido no dispositivo; se não houver, `system`.
+4. Qualquer usuário autenticado pode alterar o próprio tema (seletor acessível na UI — login e área logada).
+5. O tema aplica-se à **chrome da UI** (fundos, tipografia, bordas, componentes). Conteúdo cadastrado (fotos, textos digitados) não é “recolorido” além do que a própria UI já estiliza.
+6. Com `system`, a UI reage a mudanças de `prefers-color-scheme` enquanto a sessão estiver aberta.
+
+## 10. O que não é regra neste MVP
 
 - Sincronização automática com reservas Airbnb.
 - Multa automática ao hóspede.
 - Inventário compartilhado entre casas.
 - Check-in / vistoria periódica (ver roadmap).
+- Tradução automática de conteúdo cadastrado pelo usuário.
+- Multi-moeda / cotação.
+- Temas customizados por organização (cores de marca próprias).

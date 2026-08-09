@@ -23,6 +23,8 @@
 | Front Vue | Login; store via API; telas de vistoria mobile-first |
 | Check-out | Diff tag esperado × lido; findings; painel de pendências |
 | RBAC | `owner` e `inspector` |
+| i18n | UI em `pt-BR` / `en` / `es`; seletor de idioma; preferência em `users.locale` |
+| Tema | UI claro/escuro (`light` / `dark` / `system`); seletor; preferência em `users.theme` |
 
 **Critério de pronto:** piloto com 1 organização, ≥ 2 casas, vistoria de check-out gerando faltante/extra visível para o owner.
 
@@ -95,9 +97,11 @@ flowchart LR
 ## Ordem de implementação técnica (Fase 1)
 
 1. Mongo + schemas/índices ([`05-modelo-de-dados.md`](05-modelo-de-dados.md)).
-2. Auth + organizations + users.
+2. Auth + organizations + users (incluir `locale` e `theme` no user).
 3. Houses + items (migrar conceitos do protótipo).
 4. Inspections (open, readings, close + diff).
 5. Reports/painel.
 6. Adaptar Vue: login, API client, telas de vistoria.
-7. Remover dependência de `localStorage` em produção.
+7. i18n no front (`pt-BR` / `en` / `es`) + persistir preferência.
+8. Tema no front (`light` / `dark` / `system`) + persistir preferência.
+9. Remover dependência de `localStorage` em produção (exceto preferências de idioma/tema pré-login, se mantidas).

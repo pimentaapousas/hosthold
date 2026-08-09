@@ -7,9 +7,20 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "test": "echo \"Testes serão configurados na implementação da API\" && exit 0"
+    "seed": "node src/scripts/seed.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.6.1",
+    "mongoose": "^8.16.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "vitest": "^3.2.4"
   }
 }

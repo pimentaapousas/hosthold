@@ -111,6 +111,8 @@ sequenceDiagram
 - Trocar [`frontend/src/stores/inventario.js`](../frontend/src/stores/inventario.js) (`localStorage`) por cliente HTTP da API.
 - Manter rotas atuais de cadastro; acrescentar fluxos de vistoria e login.
 - UI do vistoriador: rotas mobile-first (`/vistorias`, `/casas/:id/vistoria`).
+- **i18n:** textos da UI via catálogo (`pt-BR`, `en`, `es`); seletor de idioma no login e na área logada; preferência persistida em `users.locale` (e no dispositivo antes do login).
+- **Tema:** CSS variables / data-theme (`light` | `dark` | `system`); seletor no login e na área logada; preferência persistida em `users.theme` (e no dispositivo antes do login).
 
 ## Segurança
 
@@ -136,6 +138,8 @@ sequenceDiagram
 | Auth | JWT |
 | API única | Sim (web + futuro app) |
 | Momento RFID | Check-out |
+| Idioma | Preferência por usuário (`pt-BR` / `en` / `es`); UI traduzida no cliente |
+| Tema | Preferência por usuário (`light` / `dark` / `system`); UI no cliente |
 
 ## Fora desta arquitetura (por enquanto)
 

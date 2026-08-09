@@ -1,6 +1,6 @@
 # HostHold — Regras de Negócio (documento consolidado)
 
-**Versão:** 1.0  
+**Versão:** 1.2  
 **Público:** sócios e stakeholders de produto  
 **Objetivo:** alinhar o que o sistema faz, quem usa, quais regras valem no MVP e o que fica para depois.
 
@@ -71,6 +71,8 @@ Dar ao dono visibilidade do patrimônio e ao vistoriador um fluxo rápido de con
 | Registrar leituras RFID | Sim | Sim |
 | Resolver divergências no inventário | Sim | Não |
 | Ver histórico de vistorias | Todas da conta | Só as próprias |
+| Alterar o próprio idioma da interface | Sim | Sim |
+| Alterar o próprio tema da interface | Sim | Sim |
 
 ### 3.4 Regras de acesso
 
@@ -174,6 +176,27 @@ O dono vê, no mínimo:
 - Toda vistoria registra quem fez, quando começou e quando terminou.
 - As divergências guardam um “retrato” do nome do item/tag no momento do fechamento (o histórico não some se o item for apagado depois).
 
+### 4.9 Idioma (negócio internacional)
+
+O HostHold atende clientes em mais de um país; a UI precisa permitir **troca de idioma**.
+
+- Idiomas no MVP: **português (pt-BR)**, **inglês (en)** e **espanhol (es)**. Padrão: `pt-BR`.
+- Preferência **por usuário** (cada pessoa escolhe o seu idioma).
+- Antes do login: lembrar a última escolha no dispositivo ou detectar o idioma do navegador (se suportado).
+- Traduz menus, botões, status e mensagens da interface.
+- **Não** traduz automaticamente o que o usuário digitou (nome da casa, do item, notas).
+- Datas/números seguem o idioma escolhido; patrimônio no MVP continua em **R$** (multi-moeda depois).
+
+### 4.10 Tema da interface (claro / escuro)
+
+A UI precisa permitir **troca entre tema claro e escuro**.
+
+- Temas no MVP: **claro (`light`)**, **escuro (`dark`)** e **sistema (`system`)**. Padrão: `system`.
+- Preferência **por usuário** (cada pessoa escolhe o seu tema).
+- Antes do login: lembrar a última escolha no dispositivo; se não houver, seguir o sistema.
+- Com `system`, a tela acompanha a preferência do SO/navegador.
+- Não há tema customizado por organização no MVP (cores de marca próprias ficam para depois).
+
 ---
 
 ## 5. Fluxo do dia a dia (resumo)
@@ -196,6 +219,8 @@ O dono vê, no mínimo:
 - Painel do dono com patrimônio, cobertura RFID e itens em atenção.
 - Web responsiva (vistoriador no celular pelo navegador).
 - Backend com banco MongoDB (fonte oficial dos dados).
+- **Troca de idioma na interface** (`pt-BR`, `en`, `es`).
+- **Troca de tema na interface** (claro / escuro / seguir sistema).
 
 ## 7. O que fica de fora do MVP (próximas fases)
 
@@ -208,6 +233,9 @@ O dono vê, no mínimo:
 - Multa automática ao hóspede.
 - Cobrança/planos comerciais automatizados.
 - Inventário compartilhado entre casas.
+- Tradução automática de conteúdo cadastrado pelo usuário.
+- Multi-moeda / cotação.
+- Temas customizados por organização (cores de marca próprias).
 
 ---
 
@@ -243,6 +271,8 @@ O dono vê, no mínimo:
 | Inventário | Item sempre ligado a uma casa |
 | Tag RFID | Única por organização |
 | Conferência | Diff esperado × lido → ok / faltando / extra / danificado |
+| Idioma | UI em `pt-BR` / `en` / `es`; preferência por usuário; conteúdo cadastrado não é traduzido |
+| Tema | UI claro / escuro / sistema; preferência por usuário |
 
 ---
 

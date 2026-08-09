@@ -22,6 +22,8 @@ Quem paga/gerencia a conta. Usa principalmente a **web desktop**.
 - Ver painel, relatórios e histórico de vistorias.
 - Resolver divergências (repor item, baixar do inventário, marcar recuperado, ajustar estado).
 - Iniciar vistoria (se quiser), mas não é o fluxo principal.
+- Alterar o **próprio idioma** da interface (`pt-BR` | `en` | `es`).
+- Alterar o **próprio tema** da interface (`light` | `dark` | `system`).
 
 **Não precisa no MVP:**
 
@@ -40,6 +42,8 @@ Quem executa a conferência pós-estadia. Usa principalmente **mobile (web respo
 - Registrar observação / marcar item como danificado durante a vistoria.
 - Finalizar vistoria e ver o resultado (ok / faltando / extra).
 - Ver histórico das próprias vistorias.
+- Alterar o **próprio idioma** da interface (`pt-BR` | `en` | `es`).
+- Alterar o **próprio tema** da interface (`light` | `dark` | `system`).
 
 **Não pode:**
 
@@ -62,6 +66,8 @@ Quem executa a conferência pós-estadia. Usa principalmente **mobile (web respo
 | Registrar leituras RFID | sim | sim |
 | Resolver divergências no inventário | sim | não |
 | Ver todas as vistorias da org | sim | só as próprias |
+| Alterar próprio idioma da UI | sim | sim |
+| Alterar próprio tema da UI | sim | sim |
 
 ## Autenticação
 
