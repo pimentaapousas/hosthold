@@ -2,20 +2,24 @@ import bcrypt from 'bcryptjs'
 import { User, USER_LOCALES, USER_ROLES, USER_THEMES } from './user.model.js'
 import { AppError } from '../../shared/errors.js'
 import { toPublicUser } from '../../shared/serializers.js'
+import { withTenant } from '../../shared/tenant.js'
 
 const BCRYPT_ROUNDS = 10
 
 /**
- * @param {string} organizationId
+ * Lista usuários só da organização do JWT (`req.tenant`).
+ * @param {import('node:http').IncomingMessage} req
  */
-export async function listUsers(organizationId) {
-  const users = await User.find({ organizationId }).sort({ createdAt: 1 })
+export async function listUsers(req) {
+  const users = await User.find(withTenant(req)).sort({ createdAt: 1 })
   return users.map(toPublicUser)
 }
 
 /**
  * Owner cria usuário na própria org (convite MVP com senha temporária).
- * @param {string} organizationId
+ * organizationId vem do tenant — nunca do body.
+ *
+ * @param {import('node:http').IncomingMessage} req
  * @param {{
  *   name: string,
  *   email: string,
@@ -26,7 +30,7 @@ export async function listUsers(organizationId) {
  *   theme?: string,
  * }} input
  */
-export async function createUser(organizationId, input) {
+export async function createUser(req, input) {
   const name = String(input.name || '').trim()
   const email = String(input.email || '').trim().toLowerCase()
   const password = String(input.password || '')
@@ -53,6 +57,7 @@ export async function createUser(organizationId, input) {
   const locale = input.locale && USER_LOCALES.includes(input.locale) ? input.locale : 'pt-BR'
   const theme = input.theme && USER_THEMES.includes(input.theme) ? input.theme : 'system'
 
+  const { organizationId } = withTenant(req)
   const user = await User.create({
     organizationId,
     name,
@@ -69,11 +74,12 @@ export async function createUser(organizationId, input) {
 }
 
 /**
- * @param {string} organizationId
+ * Busca usuário por id **dentro** do tenant. Outra org → 404 (não vaza existência).
+ * @param {import('node:http').IncomingMessage} req
  * @param {string} userId
  */
-export async function getUser(organizationId, userId) {
-  const user = await User.findOne({ _id: userId, organizationId })
+export async function getUser(req, userId) {
+  const user = await User.findOne(withTenant(req, { _id: userId }))
   if (!user) {
     throw new AppError('USER_NOT_FOUND', 404)
   }
@@ -81,7 +87,7 @@ export async function getUser(organizationId, userId) {
 }
 
 /**
- * @param {string} organizationId
+ * @param {import('node:http').IncomingMessage} req
  * @param {string} actorUserId
  * @param {string} userId
  * @param {{
@@ -94,8 +100,8 @@ export async function getUser(organizationId, userId) {
  *   theme?: string,
  * }} patch
  */
-export async function updateUser(organizationId, actorUserId, userId, patch) {
-  const user = await User.findOne({ _id: userId, organizationId })
+export async function updateUser(req, actorUserId, userId, patch) {
+  const user = await User.findOne(withTenant(req, { _id: userId }))
   if (!user) {
     throw new AppError('USER_NOT_FOUND', 404)
   }

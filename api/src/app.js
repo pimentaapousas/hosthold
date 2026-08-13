@@ -2,6 +2,7 @@ import mongoose from 'mongoose'
 import { authenticateRequest, requireRoles } from './shared/auth.js'
 import { AppError } from './shared/errors.js'
 import { matchPath, parseUrl, readJsonBody, sendError, sendJson } from './shared/http.js'
+import { attachTenant, rejectBodyTenant } from './shared/tenant.js'
 import * as authService from './modules/auth/auth.service.js'
 import * as organizationService from './modules/organizations/organization.service.js'
 import * as userService from './modules/users/user.service.js'
@@ -73,7 +74,7 @@ const routes = [
     path: '/organizations/me',
     auth: true,
     handler: async ({ req, res }) => {
-      const organization = await organizationService.getOrganization(req.auth.organizationId)
+      const organization = await organizationService.getOrganization(req)
       sendJson(res, 200, { organization })
     },
   },
@@ -83,10 +84,7 @@ const routes = [
     auth: true,
     roles: ['owner'],
     handler: async ({ req, res, body }) => {
-      const organization = await organizationService.updateOrganization(
-        req.auth.organizationId,
-        body || {},
-      )
+      const organization = await organizationService.updateOrganization(req, body || {})
       sendJson(res, 200, { organization })
     },
   },
@@ -96,7 +94,7 @@ const routes = [
     auth: true,
     roles: ['owner'],
     handler: async ({ req, res }) => {
-      const users = await userService.listUsers(req.auth.organizationId)
+      const users = await userService.listUsers(req)
       sendJson(res, 200, { users })
     },
   },
@@ -106,7 +104,7 @@ const routes = [
     auth: true,
     roles: ['owner'],
     handler: async ({ req, res, body }) => {
-      const user = await userService.createUser(req.auth.organizationId, body || {})
+      const user = await userService.createUser(req, body || {})
       sendJson(res, 201, { user })
     },
   },
@@ -116,7 +114,7 @@ const routes = [
     auth: true,
     roles: ['owner'],
     handler: async ({ req, res, params }) => {
-      const user = await userService.getUser(req.auth.organizationId, params.id)
+      const user = await userService.getUser(req, params.id)
       sendJson(res, 200, { user })
     },
   },
@@ -126,12 +124,7 @@ const routes = [
     auth: true,
     roles: ['owner'],
     handler: async ({ req, res, params, body }) => {
-      const user = await userService.updateUser(
-        req.auth.organizationId,
-        req.auth.userId,
-        params.id,
-        body || {},
-      )
+      const user = await userService.updateUser(req, req.auth.userId, params.id, body || {})
       sendJson(res, 200, { user })
     },
   },
@@ -157,6 +150,7 @@ export async function handleRequest(req, res) {
 
       if (route.auth) {
         await authenticateRequest(req)
+        attachTenant(req)
       }
       if (route.roles?.length) {
         requireRoles(req, route.roles)
@@ -164,6 +158,10 @@ export async function handleRequest(req, res) {
 
       const needsBody = method === 'POST' || method === 'PATCH' || method === 'PUT'
       const body = needsBody ? await readJsonBody(req) : undefined
+      // Rotas autenticadas: organizationId só vem do JWT, nunca do body.
+      if (route.auth && body) {
+        rejectBodyTenant(body)
+      }
       await route.handler({ req, res, params, body })
       return
     }
